@@ -1,5 +1,7 @@
 {
   "name": "cap7AndroidBug",
-  "integrations": {},
+  "integrations": {
+    "capacitor": {}
+  },
   "type": "angular"
 }

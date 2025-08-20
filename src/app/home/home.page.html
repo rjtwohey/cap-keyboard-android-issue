@@ -1,20 +1,49 @@
-<ion-header [translucent]="true">
+<ion-header>
   <ion-toolbar>
-    <ion-title>
-      Blank
-    </ion-title>
+    <ion-title>Chat</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content class="chat-content">
+  <!-- Chat Messages Container -->
+  <div class="chat">
+    <div class="chat-container">
+      <div class="messages-container">
+        <div
+          class="message"
+          *ngFor="let message of messages"
+          [ngClass]="{'user-message': message.isUser, 'other-message': !message.isUser}"
+        >
+          <div class="message-bubble">
+            <div class="message-text">{{ message.text }}</div>
+            <div class="message-time">
+              {{ message.timestamp | date:'HH:mm' }}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
 
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>Start with Ionic <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
+    <!-- Chat Input Area -->
+    <div class="chat-input-container">
+      <div class="input-wrapper">
+        <ion-input
+          [(ngModel)]="newMessage"
+          (keypress)="onKeyPress($event)"
+          placeholder="Type a message..."
+          fill="outline"
+          class="message-input"
+        >
+        </ion-input>
+        <ion-button
+          (click)="sendMessage()"
+          [disabled]="!newMessage.trim()"
+          fill="clear"
+          class="send-button"
+        >
+          <ion-icon name="send" slot="icon-only"></ion-icon>
+        </ion-button>
+      </div>
+    </div>
   </div>
 </ion-content>
